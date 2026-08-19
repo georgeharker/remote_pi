@@ -595,10 +595,28 @@ with a `[<cwd>]` prefix, so a single log stream shows every agent.
 | Path | Scope | What's in it |
 |---|---|---|
 | `<cwd>/.pi/remote-pi/config.json` | Per-directory | `agent_name`, `session_name`, `auto_start_relay` |
-| `~/.pi/remote/config.json` | Per-user | `relay` URL |
+| `~/.pi/remote/config.json` | Per-user | `relay` URL; optional `defaults.auto_start_relay` (machine-wide fallback for per-directory configs) |
 | `~/.pi/remote/peers.json` | Per-machine | Paired mobile devices |
 | `~/.pi/remote/sessions/<name>/` | Per-session | Broker socket + `audit.jsonl` |
 | `~/.pi/remote/skills/agent-network/SKILL.md` | Per-user | Agent skill the LLM reads |
+
+### Global defaults
+
+The global `~/.pi/remote/config.json` can include a `defaults` block that acts
+as a fallback for every per-directory config that doesn't set the field:
+
+```jsonc
+{
+  "relay": "https://relay.yourdomain.tld",
+  "defaults": {
+    "auto_start_relay": true
+  }
+}
+```
+
+This lets you pin `auto_start_relay` once — beside `relay` — instead of
+dropping a `config.json` into every repo. A per-directory file (or the
+`REMOTE_PI_DIRECT_CONFIG` env var) still overrides the global default.
 
 Override the relay for a single run without persisting:
 
