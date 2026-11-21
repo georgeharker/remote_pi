@@ -10,8 +10,8 @@
     "pi-supervisord": "dist/bin/supervisord.js"
   },
   "scripts": {
-    "build": "tsc",
-    "typecheck": "tsc --noEmit",
+    "build": "node ./node_modules/typescript/bin/tsc",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
     "dev": "tsx src/index.ts",
     "test": "vitest run",
     "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
@@ -70,6 +70,7 @@
   "devDependencies": {
     "@types/node": "^25.8.0",
     "@types/ws": "^8.18.1",
+    "@typescript/native": "npm:typescript@7",
     "tsx": "^4.22.0",
     "typescript": "^6.0.3",
     "vite": "^8.0.16",
